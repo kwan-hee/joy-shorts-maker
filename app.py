@@ -32,9 +32,22 @@ from PySide6.QtWidgets import (
 
 # ---------------------------------------------------------------------------
 # 경로 설정
+#   - Python 으로 실행할 때: 프로젝트 폴더 = app.py 가 있는 폴더
+#   - PyInstaller .exe 로 실행할 때:
+#       BASE_DIR (사용자 결과물) = .exe 가 있는 폴더
+#       FFMPEG_EXE = PyInstaller 가 풀어둔 _internal 폴더 안의 ffmpeg.exe
 # ---------------------------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parent
-FFMPEG_EXE = BASE_DIR / "ffmpeg.exe"
+if getattr(sys, "frozen", False):
+    # PyInstaller 로 패키징된 상태
+    EXE_DIR = Path(sys.executable).resolve().parent          # .exe 가 있는 폴더
+    BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", EXE_DIR / "_internal"))
+    BASE_DIR = EXE_DIR
+    FFMPEG_EXE = BUNDLE_DIR / "ffmpeg.exe"
+else:
+    # 그냥 python app.py 로 실행
+    BASE_DIR = Path(__file__).resolve().parent
+    FFMPEG_EXE = BASE_DIR / "ffmpeg.exe"
+
 ASSETS_DIR = BASE_DIR / "assets"
 OUTPUT_DIR = BASE_DIR / "output"
 LONGFORM_DIR = OUTPUT_DIR / "longform"

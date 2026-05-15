@@ -2,6 +2,7 @@
 build/
 dist/
 *.spec
+JoyShortsMaker-*.zip
 
 # ffmpeg.exe 는 용량이 크고 라이선스가 따로 있어 git에는 안 올림
 # (사용자는 README 안내대로 직접 다운로드)
