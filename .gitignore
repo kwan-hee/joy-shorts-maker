@@ -1,0 +1,39 @@
+# PyInstaller 빌드 결과물 (Releases 로 배포하니까 git에는 안 올림)
+build/
+dist/
+*.spec
+
+# ffmpeg.exe 는 용량이 크고 라이선스가 따로 있어 git에는 안 올림
+# (사용자는 README 안내대로 직접 다운로드)
+ffmpeg.exe
+
+# 실행 결과물
+output/*.mp4
+output/longform/*.mp4
+output/last_ffmpeg_*.txt
+output/longform/_cmd_*.txt
+output/longform/_log_*.txt
+
+# assets 안의 사용자 파일들 (사진/음성/영상)
+assets/*.jpg
+assets/*.jpeg
+assets/*.png
+assets/*.mp3
+assets/*.wav
+assets/*.m4a
+assets/*.mp4
+assets/*.mov
+assets/*.mkv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
